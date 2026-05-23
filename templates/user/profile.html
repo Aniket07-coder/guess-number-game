@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+{% include 'user/navbar.html' %}
+
+<div class="container py-4 flex-grow-1">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5 col-md-7">
+
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4">
+
+                <!-- 👤 Profile Image -->
+                {% if profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}"
+                     class="rounded-circle border border-3 border-dark mb-3 mx-auto"
+                     width="120" height="120">
+                {% else %}
+                <img src="https://ui-avatars.com/api/?name={{ profile.full_name }}"
+                     class="rounded-circle border border-3 border-dark mb-3 mx-auto"
+                     width="120" height="120">
+                {% endif %}
+
+                <!-- 👤 Info -->
+                <h4 class="fw-bold">{{ profile.full_name }}</h4>
+                <p class="text-muted mb-2">{{ profile.email }}</p>
+
+                <hr>
+
+                <!-- 🎮 Game ID -->
+                <h6 class="fw-bold mb-2">🎮 Game ID</h6>
+
+                <div class="input-group mb-3">
+                    <input type="text" id="gid"
+                           class="form-control text-center fw-bold"
+                           value="{{ profile.game_id }}" readonly>
+
+                    <button class="btn btn-dark" onclick="copyId()">
+                        <i class="bi bi-clipboard"></i>
+                    </button>
+                </div>
+
+                <!-- 📊 Stats -->
+                <div class="row text-center g-2 mt-3">
+
+                    <div class="col-4">
+                        <div class="card border-0 shadow-sm rounded-3">
+                            <div class="card-body py-2">
+                                <i class="bi bi-emoji-smile text-success"></i>
+                                <h6 class="mt-1 mb-0">Easy</h6>
+                                <b class="text-success">{{ score.easy_points }}</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="card border-0 shadow-sm rounded-3">
+                            <div class="card-body py-2">
+                                <i class="bi bi-lightning text-warning"></i>
+                                <h6 class="mt-1 mb-0">Medium</h6>
+                                <b class="text-warning">{{ score.medium_points }}</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="card border-0 shadow-sm rounded-3">
+                            <div class="card-body py-2">
+                                <i class="bi bi-fire text-danger"></i>
+                                <h6 class="mt-1 mb-0">Hard</h6>
+                                <b class="text-danger">{{ score.hard_points }}</b>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 🏆 Total -->
+                <div class="mt-4">
+                    <h5 class="fw-bold">
+                        🏆 Total Points: {{ total }}
+                    </h5>
+                </div>
+
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-dark mt-2">
+                    🏠 Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'user/footer.html' %}
+
+<!-- 🔥 JS -->
+<script>
+function copyId(){
+    let copyText = document.getElementById("gid");
+    copyText.select();
+    document.execCommand("copy");
+
+    // Better UX (no alert)
+    let btn = event.target;
+    btn.innerHTML = "✔";
+    setTimeout(() => {
+        btn.innerHTML = '<i class="bi bi-clipboard"></i>';
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

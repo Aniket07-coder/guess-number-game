@@ -1,0 +1,25 @@
+{% for h in page_obj %}
+
+<tr>
+
+    <td>{{ h.user.username }}</td>
+
+    <td>{{ h.level }}</td>
+
+    <td>
+
+        {% if h.result == "Win" %}
+            <span class="badge bg-success">Win</span>
+        {% else %}
+            <span class="badge bg-danger">Lose</span>
+        {% endif %}
+
+    </td>
+
+    <td>{{ h.attempts_used }}</td>
+
+    <td>{{ h.played_at|date:"d M Y h:i A" }}</td>
+
+</tr>
+
+{% endfor %}

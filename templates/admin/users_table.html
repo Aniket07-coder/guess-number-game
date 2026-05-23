@@ -1,0 +1,26 @@
+{% for p in page_obj %}
+
+<tr>
+
+    <td>
+        <img src="{{ p.profile_image.url }}"
+             width="50"
+             height="50"
+             class="rounded-circle">
+    </td>
+
+    <td>{{ p.full_name }}</td>
+
+    <td>{{ p.email }}</td>
+
+    <td>{{ p.user.username }}</td>
+
+    <td>
+        <a href="{% url 'admin_user_details' p.user.id %}" class="btn btn-sm btn-dark">
+            View
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}

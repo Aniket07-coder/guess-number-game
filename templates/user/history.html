@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+{% include 'user/navbar.html' %}
+
+<div class="container py-4 flex-grow-1">
+
+    <h3 class="text-center mb-4">📜 Game History</h3>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover text-center align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Level</th>
+                            <th>Result</th>
+                            <th>Attempts</th>
+                            <th>Number</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for h in history %}
+                    <tr>
+
+                        <td>
+                            {% if h.level == "easy" %}
+                                <span class="badge bg-success text-white text-uppercase">
+                                    {{ h.level }}
+                                </span>
+                            {% elif h.level == "medium" %}
+                                <span class="badge bg-warning text-white text-uppercase">
+                                    {{ h.level }}
+                                </span>
+                            {% elif h.level == "hard" %}
+                                <span class="badge bg-danger text-white text-uppercase">
+                                    {{ h.level }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if h.result == "Win" %}
+                                <span class="badge bg-success">Win</span>
+                            {% else %}
+                                <span class="badge bg-danger">Lose</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ h.attempts_used }}</td>
+
+                        <td>{{ h.number }}</td>
+
+                        <td>{{ h.played_at|date:"d M Y, h:i A" }}</td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No history yet 😢</td>
+                    </tr>
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+
+                <ul class="pagination">
+
+                    {% if history.has_previous %}
+                    <li class="page-item">
+                        <a href="?page=1" class="page-link">
+                            First
+                        </a>
+                    </li>
+
+                    <li class="page-item">
+                        <a href="?page={{ history.previous_page_number }}" class="page-link">
+                            Previous
+                        </a>
+                    </li>
+
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Page {{ history.number }} of {{ history.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if history.has_next %}
+
+                    <li class="page-item">
+                        <a href="?page={{ history.next_page_number }}" class="page-link">
+                            Next
+                        </a>
+                    </li>
+
+                    <li class="page-item">
+                        <a href="?page={{ history.paginator.num_pages }}" class="page-link">
+                            Last
+                        </a>
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% include 'user/footer.html' %}
+
+</body>
+</html>

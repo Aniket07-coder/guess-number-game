@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ level|title }} Leaderboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+{% include 'user/navbar.html' %}
+
+<div class="container py-4 flex-grow-1">
+
+    <!-- 🔙 + Start -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-dark btn-sm">
+            ⬅ Back
+        </a>
+
+        <a href="{% url 'start_game' level %}" 
+           class="btn btn-sm 
+           {% if level == 'easy' %}btn-success
+           {% elif level == 'medium' %}btn-warning
+           {% else %}btn-danger
+           {% endif %}">
+           ▶ Play {{ level|title }}
+        </a>
+
+    </div>
+
+    <!-- 🎯 Title -->
+    <h3 class="text-center fw-bold mb-4">
+        🏆 {{ level|title }} Leaderboard
+    </h3>
+
+    <!-- 👤 Your Rank Card -->
+    {% if user_score and show_user_position %}
+    <div class="card shadow-lg border-0 rounded-4 text-center mb-4">
+        <div id="rankCard">
+
+            {% include 'user/leaderboard_rank_card.html' %}
+
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- 🏆 Table -->
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover text-center align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Game ID</th>
+                            <th>Points</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaderboardBody">
+
+                    {% include 'user/leaderboard_table.html' %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- 🔁 Pagination -->
+            <div class="d-flex justify-content-center mt-4">
+
+                <ul class="pagination">
+
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">«</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">‹</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            {{ page_obj.number }}/{{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">›</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">»</a>
+                    </li>
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function updateLeaderboard() {
+    fetch("{% url 'leaderboard_data' level %}")
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("leaderboardBody").innerHTML = data.table;
+
+        document.getElementById("rankCard").innerHTML = data.rank_card;
+
+    });
+
+}
+
+setInterval(updateLeaderboard, 3000);
+
+</script>
+
+{% include 'user/footer.html' %}
+
+</body>
+</html>

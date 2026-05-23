@@ -1,0 +1,43 @@
+<div class="card-body">
+
+    <h5 class="fw-bold mb-2">
+        👤 Your Rank
+    </h5>
+
+    <h2 class="fw-bold text-primary">
+        #{{ user_rank }}
+    </h2>
+
+    <p class="mb-1">
+        {{ request.user.username }}
+    </p>
+
+    <p class="text-muted">
+
+        {{ user_score.easy_points|add:user_score.medium_points|add:user_score.hard_points }}
+
+        Points
+
+    </p>
+
+    {% if user_rank == 1 %}
+
+        <span class="badge bg-warning text-dark px-3 py-2">
+            🏆 Champion
+        </span>
+
+    {% elif user_rank <= 3 %}
+
+        <span class="badge bg-success px-3 py-2">
+            🔥 Top Player
+        </span>
+
+    {% else %}
+
+        <span class="badge bg-secondary px-3 py-2">
+            Player
+        </span>
+
+    {% endif %}
+
+</div>

@@ -1,0 +1,64 @@
+{% for h in page_obj %}
+
+<tr>
+
+    <td>
+
+        {% if h.level == 'easy' %}
+            <span class="badge bg-success">
+                Easy
+            </span>
+
+        {% elif h.level == 'medium' %}
+            <span class="badge bg-warning text-dark">
+                Medium
+            </span>
+
+        {% else %}
+            <span class="badge bg-danger">
+                Hard
+            </span>
+        {% endif %}
+
+    </td>
+
+    <td>
+
+        {% if h.result == 'Win' %}
+            <span class="badge bg-success">
+                Win
+            </span>
+
+        {% else %}
+            <span class="badge bg-danger">
+                Lose
+            </span>
+        {% endif %}
+
+    </td>
+
+    <td>
+        {{ h.attempts_used }}
+    </td>
+
+    <td>
+        {{ h.number }}
+    </td>
+
+    <td>
+        {{ h.played_at|date:"d M Y h:i A" }}
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+    <td colspan="5">
+        No history found
+    </td>
+
+</tr>
+
+{% endfor %}

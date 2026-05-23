@@ -1,0 +1,64 @@
+{% for s in page_obj %}
+{% with rank=page_obj.start_index|add:forloop.counter0 %}
+
+<tr {% if s.user == request.user %}class="table-primary fw-bold"{% endif %}>
+
+    <td>
+
+        {% if rank == 1 %} 🥇
+        {% elif rank == 2 %} 🥈
+        {% elif rank == 3 %} 🥉
+        {% else %} {{ rank }}
+        {% endif %}
+
+    </td>
+
+    <td>
+
+        {{ s.user.username }}
+
+        {% if s.user == request.user %}
+            <span class="badge bg-info ms-1">You</span>
+        {% endif %}
+
+    </td>
+
+    <!-- ID -->
+    <td>
+        {% if s.user.profile.game_id %}
+            {{ s.user.profile.game_id }}
+        {% endif %}
+    </td>
+
+    <td>
+        {{ s.easy_points|add:s.medium_points|add:s.hard_points }}
+    </td>
+
+    <td>
+
+        {% if rank == 1 %}
+
+            <span class="badge bg-warning text-dark">
+                Champion
+            </span>
+
+        {% elif rank <= 3 %}
+
+            <span class="badge bg-success">
+                Top
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-secondary">
+                Player
+            </span>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endwith %}
+{% endfor %}
